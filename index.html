@@ -373,12 +373,12 @@ const CUE_GRID = {
 // who 에 이름을 넣으면 담당자가 보여요. roles 의 0 = 다 같이
 const CUE_ROLES = [
   { id: 1,  icon: "🔥", name: "불 지기",     who: "", where: "화구 2개, 도마 ①, 밥상 ③", sum: "점심을 맡아요. 부추전을 부치고 라면을 끓여요." },
-  { id: 2,  icon: "🌀", name: "맷돌 지기",   who: "", where: "믹서, 밥상 ②",            sum: "양념 재료를 믹서로 갈고, 라면을 같이 끓여요." },
-  { id: 3,  icon: "🔪", name: "도마 지기",   who: "", where: "도마 ①",                  sum: "무 껍질을 벗기고 무채를 썰어요." },
-  { id: 4,  icon: "🌿", name: "다듬이 1",    who: "", where: "밥상 ①, 대야",            sum: "쪽파·갓을 다듬고, 대야에서 양념을 섞어요." },
+  { id: 2,  icon: "🌀", name: "맷돌 지기",   who: "도요", where: "믹서, 밥상 ②",            sum: "양념 재료를 믹서로 갈고, 라면을 같이 끓여요." },
+  { id: 3,  icon: "🔪", name: "도마 지기",   who: "건호", where: "도마 ①",                  sum: "무 껍질을 벗기고 무채를 썰어요." },
+  { id: 4,  icon: "🌿", name: "다듬이 1",    who: "하늘", where: "밥상 ①, 대야",            sum: "쪽파·갓을 다듬고, 대야에서 양념을 섞어요." },
   { id: 5,  icon: "🌿", name: "다듬이 2",    who: "", where: "밥상 ①, 대야",            sum: "다듬이 1과 같이 해요." },
-  { id: 6,  icon: "🥬", name: "배추 지기",   who: "", where: "화장실, 밥상 ②③",         sum: "절임배추 물을 빼고 김치통을 나눠요." },
-  { id: 7,  icon: "🚰", name: "물 지기",     who: "", where: "싱크대",                  sum: "싱크대 순서를 정하고 설거지를 맡아요." },
+  { id: 6,  icon: "🥬", name: "배추 지기",   who: "희진", where: "화장실, 밥상 ②③",         sum: "절임배추 물을 빼고 김치통을 나눠요." },
+  { id: 7,  icon: "🚰", name: "물 지기",     who: "혜은", where: "싱크대",                  sum: "싱크대 순서를 정하고 설거지를 맡아요." },
   { id: 8,  icon: "🎸", name: "흥 지기",     who: "", where: "어디든",                  sum: "노동요를 고르고, 폴라로이드를 찍고, 양념을 계량해요. 통기타는 쳐도 좋아요." },
   { id: 9,  icon: "🙌", name: "깍두기",      who: "", where: "도마 ②, 어디든",          sum: "무채·대파를 썰고 바쁜 곳을 도와요." },
   { id: 10, icon: "🌙", name: "전날 준비",   who: "총괄", where: "부엌",                sum: "채수와 찹쌀풀을 미리 만들어요." }
@@ -463,7 +463,7 @@ const CUE = [
   grid.innerHTML = "<thead><tr><th>임무카드</th>" + blocks.map(function (b) {
     return "<th>" + b.t + "<small>" + esc(b.title) + "</small></th>";
   }).join("") + "</tr></thead><tbody>" + CUE_ROLES.filter(function (r) { return CUE_GRID[r.id]; }).map(function (r) {
-    return "<tr data-id='" + r.id + "'><th>" + esc(label(r)) + "</th>" + CUE_GRID[r.id].map(function (t, i) {
+    return "<tr data-id='" + r.id + "'><th>" + esc(label(r)) + (r.who ? "<br><small>" + esc(r.who) + "</small>" : "") + "</th>" + CUE_GRID[r.id].map(function (t, i) {
       return "<td" + (blocks[i].title.indexOf("점심") >= 0 ? " class='lunch'" : "") + ">" + esc(t) + "</td>";
     }).join("") + "</tr>";
   }).join("") + "</tbody>";
@@ -499,7 +499,7 @@ const CUE = [
     }).join("");
   }
   chips.innerHTML = "<button type='button' data-id='0'>전체 흐름</button>" + CUE_ROLES.map(function (r) {
-    return "<button type='button' data-id='" + r.id + "'>" + esc(label(r)) + "</button>";
+    return "<button type='button' data-id='" + r.id + "'>" + esc(label(r)) + (r.who && r.id !== 10 ? " · " + esc(r.who) : "") + "</button>";
   }).join("");
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
