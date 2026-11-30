@@ -115,3 +115,7 @@ APPS_SCRIPT_URL: "https://script.google.com/macros/s/…/exec",
 | "현황을 불러오지 못했어요" | 3단계에서 액세스 권한을 **모든 사용자**로 했는지, URL이 `/exec`로 끝나는지 |
 | 신청하면 저장 실패 | `setup`을 실행했는지 (`신청` 탭이 있는지) |
 | 코드를 고쳤는데 그대로 | 배포 관리에서 **새 버전**으로 다시 배포했는지 |
+
+## 라이선스
+
+[MIT License](LICENSE)
